@@ -338,7 +338,7 @@ body.presentation-page{
 .presentation-page .gap-formula-details{height:100%;min-height:0;scrollbar-width:thin;font-size:inherit}
 .presentation-page .gap-function-plot{height:auto;min-height:0}
 .presentation-page .gap-function-plot .gap-formula-header{position:sticky}
-.presentation-page .gap-equations{display:grid;margin:0;padding:0;gap:2px;list-style:none}
+.presentation-page .gap-equations{display:grid;margin:0;padding:0 0 .2em;gap:1px;list-style:none}
 .presentation-page .gap-symbolic-equation{font-size:var(--slide-formula)}
 .presentation-page .gap-formula-toggle{font-size:1em}
 .presentation-page .gap-input-key{margin:7px 0 12px}
@@ -450,13 +450,9 @@ body.presentation-page{
 /* Each row shows the current one-variable formula and its live value. */
 .presentation-page .gap-equation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65em;min-height:3.3em}
 .presentation-page .gap-equation .gap-arguments,.presentation-page .gap-equation .gap-equation-name{display:none}
-.presentation-page .gap-equation .gap-result{grid-row:1;grid-column:2;justify-self:end;font-family:var(--slide-font);font-weight:400}
-.presentation-page .gap-slice-expression{display:flex;align-items:center;flex:0 1 auto;min-width:0;overflow-x:auto;padding:0 .2em 0 0;font-size:var(--slide-data)}
-.presentation-page .gap-slice-expression math{flex:none;font-size:1em;white-space:nowrap}
-.presentation-page .gap-equation.has-stacked-formula{row-gap:0}
-.presentation-page .gap-equation.has-stacked-formula .gap-slice-expression{display:contents}
-.presentation-page .gap-slice-name{grid-column:1;grid-row:1}
-.presentation-page .gap-slice-value{grid-column:1/-1;grid-row:2;justify-self:start}
+.presentation-page .gap-equation .gap-result{grid-row:1;grid-column:2;justify-self:end;font-family:var(--slide-font);font-weight:400;line-height:inherit}
+.presentation-page .gap-slice-expression{display:flex;align-items:center;flex:0 1 auto;min-width:0;overflow-x:clip;padding:0 .2em 0 0;font-size:var(--slide-data)}
+.presentation-page .gap-slice-expression math{flex:none;font-size:1em;white-space:nowrap;transform-origin:left center}
 .presentation-page .gap-slice-note{font-size:var(--slide-small);color:var(--muted);margin-top:12px}
 
 .presentation-page:not(.showing-gaps) .theme-preview .gap-info{display:none}
@@ -467,7 +463,7 @@ body.presentation-page{
 .presentation-page .gap-current-inputs .active{font-weight:bold}
 .presentation-page .gap-slice-note .text-button{font:inherit}
 
-.presentation-page .gap-equation-heading{display:flex;justify-content:space-between;gap:16px;text-align:left}
+.presentation-page .gap-equation-heading{display:flex;justify-content:space-between;gap:16px;padding-bottom:2px;text-align:left;line-height:1.2}
 
 .presentation-page .gap-intro-content{flex-direction:column;gap:14px}
 .presentation-page .gap-intro-title{font-size:var(--slide-heading);text-align:center;margin:0;min-height:62px;flex:none}
@@ -495,15 +491,15 @@ body.presentation-page{
 /* Use the regular presentation caption scale for the formula table and inputs. */
 .presentation-page .gap-story{--slide-data:var(--slide-caption);--slide-small:var(--slide-caption)}
 .presentation-page .gap-formula-panel{font-size:var(--slide-caption)}
-.presentation-page .gap-equation{min-height:1.75em;padding:2px 8px}
+.presentation-page .gap-equation{min-height:1.45em;padding:1px 8px;line-height:1.2}
 
 /* Expanding a row must not let browser scroll anchoring move earlier rows. */
 .gap-live-values,.gap-formula-details{overflow-anchor:none}
 
-.presentation-page .gap-formula-introduction{flex:none;margin:.65em 0 0;font-size:var(--slide-body);line-height:1.4}
+.presentation-page .gap-formula-introduction{flex:none;margin:.4em 0 0;font-size:var(--slide-body);line-height:1.4}
 .presentation-page .gap-live-values[hidden]~.gap-formula-introduction{display:none}
 
-.presentation-page .gap-angle-definition{margin:0 0 .6em;font-size:var(--slide-caption)}
+.presentation-page .gap-angle-definition{margin:0 0 .15em;font-size:var(--slide-caption)}
 .presentation-page .gap-angle-definition math{font-size:1em}
 
 @keyframes invite-plank-play{
@@ -1288,26 +1284,22 @@ function sliceFormula(body,planks,cell,parameter){
  numerator=polyScale(numerator,1/normalization);denominator=polyScale(denominator,1/normalization);
  return {numerator,denominator,current,symbol,anchor,parameter};
 }
-function polynomialMath(p,symbol,termsPerLine=Infinity){
+function polynomialMath(p,symbol,significantDigits){
  const terms=[];
  for(let k=p.length-1;k>=0;k--){const c=p[k];if(Math.abs(c)<1e-12)continue;
-  const magnitude=Math.abs(c),number=Number(magnitude.toPrecision(4)).toString();
+  const magnitude=Math.abs(c),number=Number(magnitude.toPrecision(significantDigits)).toString();
   terms.push(`${c<0?'<mo>−</mo>':terms.length?'<mo>+</mo>':''}${k&&number==='1'?'':`<mn>${number}</mn>`}${k? k===1?`<mi>${symbol}</mi>`:`<msup><mi>${symbol}</mi><mn>${k}</mn></msup>`:''}`);
- }
- if(terms.length>termsPerLine){
-  const lines=[];
-  for(let i=0;i<terms.length;i+=termsPerLine)lines.push(`<mtr><mtd><mrow>${terms.slice(i,i+termsPerLine).join('')}</mrow></mtd></mtr>`);
-  return `<mtable columnalign="left" rowspacing=".15em">${lines.join('')}</mtable>`;
  }
  return terms.join('')||'<mn>0</mn>';
 }
-function sliceFormulaMath(formula,index,termsPerLine=Infinity){
+function sliceFormulaMath(formula,index,significantDigits=4){
  const {numerator,denominator,symbol}=formula;
  const color=plankColors[Math.floor(formula.parameter/3)];
  const name=`<mrow class="gap-function-name">${mathSub('g',index)}</mrow><mo stretchy="false">(</mo><mi>${symbol}</mi><mo stretchy="false">)</mo><mo>≈</mo>`;
- const math=denominator.length===1&&termsPerLine===Infinity
-  ?`<math displaystyle="true"><mrow>${name}${polynomialMath(polyScale(numerator,1/denominator[0]),symbol)}</mrow></math>`
-  :`<math class="gap-slice-name"><mrow>${name}</mrow></math><math class="gap-slice-value" displaystyle="${denominator.length===1}">${denominator.length===1?polynomialMath(polyScale(numerator,1/denominator[0]),symbol,termsPerLine):`<mfrac><mrow>${polynomialMath(numerator,symbol,termsPerLine)}</mrow><mrow>${polynomialMath(denominator,symbol,termsPerLine)}</mrow></mfrac>`}</math>`;
+ const value=denominator.length===1
+  ?polynomialMath(polyScale(numerator,1/denominator[0]),symbol,significantDigits)
+  :`<mfrac><mrow>${polynomialMath(numerator,symbol,significantDigits)}</mrow><mrow>${polynomialMath(denominator,symbol,significantDigits)}</mrow></mfrac>`;
+ const math=`<math displaystyle="${denominator.length===1}"><mrow>${name}${value}</mrow></math>`;
  return math.replaceAll(`<mi>${symbol}</mi>`,`<mi style="color:${color}">${symbol}</mi>`);
 }
 
@@ -2026,23 +2018,31 @@ window.PlankFarewell=(()=>{
   row.sliceExpression=document.createElement('span');row.sliceExpression.className='gap-slice-expression';
   row.button.insertBefore(row.sliceExpression,row.output.closest('.gap-result'));
  }
- // Break long polynomial sums at term boundaries. Measure the
- // rendered MathML so Firefox and Chromium use their own font metrics.
+ // Keep each polynomial on one line. Shorten displayed coefficients before
+ // reducing type size, using the browser's own MathML font metrics.
+ const renderGapFormula=(row,significantDigits)=>{
+  const i=gapStory.rows.indexOf(row);
+  row.sliceExpression.dataset.significantDigits=significantDigits;
+  row.sliceExpression.innerHTML=window.PlankGapEquations.sliceFormulaMath(gapStory.formulas[i],i,significantDigits);
+ };
+ const formulaWidth=row=>row.sliceExpression.clientWidth-parseFloat(getComputedStyle(row.sliceExpression).paddingRight);
+ const formulaOverflows=row=>row.sliceExpression.querySelector('math').getBoundingClientRect().width>formulaWidth(row);
  let formulaFitFrame=null;
  const fitGapFormulas=()=>{
   if(formulaFitFrame!==null)return;
   formulaFitFrame=requestAnimationFrame(()=>{
    formulaFitFrame=null;
    const rows=gapStory.rows.filter(row=>row.button.getBoundingClientRect().width>0);
-   for(const row of rows){const i=gapStory.rows.indexOf(row);row.sliceExpression.innerHTML=window.PlankGapEquations.sliceFormulaMath(gapStory.formulas[i],i);row.button.classList.toggle('has-stacked-formula',gapStory.formulas[i].denominator.length>1);}
-   for(const terms of [3,2,1]){
-    const overflowing=rows.filter(row=>{
-     const value=row.sliceExpression.querySelector('.gap-slice-value');
-     const right=value?row.button.getBoundingClientRect().right-parseFloat(getComputedStyle(row.button).paddingRight):row.sliceExpression.getBoundingClientRect().right;
-     return (value||row.sliceExpression.querySelector('math')).getBoundingClientRect().right>right+.5;
-    });
+   for(const row of rows)renderGapFormula(row,4);
+   for(const digits of [3,2]){
+    const overflowing=rows.filter(formulaOverflows);
     if(!overflowing.length)break;
-    for(const row of overflowing){const i=gapStory.rows.indexOf(row);row.sliceExpression.innerHTML=window.PlankGapEquations.sliceFormulaMath(gapStory.formulas[i],i,terms);row.button.classList.add('has-stacked-formula');}
+    for(const row of overflowing)renderGapFormula(row,digits);
+   }
+   for(const row of rows.filter(formulaOverflows)){
+    const math=row.sliceExpression.querySelector('math');
+    const scale=formulaWidth(row)/math.getBoundingClientRect().width;
+    math.style.transform=`scale(${Math.floor(scale*1000)/1000})`;
    }
   });
  };
