@@ -1,0 +1,105 @@
+/* NOT PART OF THE ORIGINAL SITE.
+ * Added for the offline copy embedded in the presentation (vendor/sites/README.md).
+ *
+ * 1. Page background matches the deck's slide background (#f0f1eb) so a
+ *    borderless iframe blends into the slide. The site's own colours were
+ *    --sand #f8f4ee (body, patterned sections) and --paper #fffdfa (hero,
+ *    header at 88% opacity with a 3px backdrop blur, testimonial band). --paper is also the text
+ *    colour of the filled buttons, so it is left alone and the backgrounds
+ *    that used it are overridden individually. The footer keeps its own
+ *    deeper tone (--sand-deep).
+ * 2. The site follows the OS dark-mode preference; the slide is always
+ *    light, so the light palette is pinned here.
+ */
+:root {
+  color-scheme: light;
+  --deck-bg: #f0f1eb;
+  --sand: var(--deck-bg);
+  --sand-deep: #f0e9df;
+  --paper: #fffdfa;
+  --ink: #423c49;
+  --plum: #4a3b52;
+  --muted: #6b6372;
+  --ember: #b4664a;
+  --ember-deep: #8f4e36;
+  --gold: #c0913f;
+  --rule: #4a3b5224;
+}
+html,
+body,
+.bg--paper,
+.bg--sand {
+  background-color: var(--deck-bg);
+}
+/* 3. The top of the page (sticky header and hero) is plain white, at the
+ *    speaker's request; the sections below keep the deck's cream. The header
+ *    is opaque so it shows no band against the hero. */
+.hero {
+  background-color: #fff;
+}
+.site-header {
+  background: #fff !important;
+  backdrop-filter: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  .bg--mandala::before,
+  .bg--girih::before,
+  .bg--truchet::before {
+    filter: none;
+    opacity: 1;
+  }
+  .site-footer::before,
+  .footer-hr {
+    filter: none !important;
+  }
+}
+/* 4. No shadow behind the phoenix artwork (speaker's request). The site's
+ *    drop-shadow filter drew a grey edge around the artwork's white parts on
+ *    the white hero, and a pre-rendered replacement shadow also looked wrong
+ *    (it was cut off in a straight line at the bottom of the image box). */
+.hero__image img {
+  filter: none;
+}
+/* 5. One blend rule for every boundary between backgrounds, taken from the
+ *    published fade between the woven pattern and the clouds, which stays as
+ *    it was:
+ *      - the outgoing background fades out over the last 110px of its block;
+ *      - the incoming background starts 150px above its block and reaches
+ *        full strength 255px later (105px into the block).
+ *    So the two mix around the boundary. (On the published page the clouds'
+ *    ramp was written as 26% of their height, which is 255px there.)
+ *    The same three numbers now drive the patterns, the clouds and the plain
+ *    white-to-cream change under the hero. The footer is the one boundary
+ *    with blending off: the clouds keep the site's own ending above the rule
+ *    and the girih. Deck only for now. */
+:root {
+  --blend-rise: 150px;   /* how far a background starts above its block */
+  --blend-in: 255px;     /* length of its fade-in, from that start */
+  --blend-out: 110px;    /* length of the fade-out at the end of a block */
+}
+.bg--mandala::before,
+.bg--girih::before,
+.bg--truchet::before {
+  top: calc(-1 * var(--blend-rise));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend-in), #000 calc(100% - var(--blend-out)), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend-in), #000 calc(100% - var(--blend-out)), transparent 100%);
+}
+.block.bg--clouds::before {
+  top: calc(-1 * var(--blend-rise));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend-in), #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend-in), #000 82%, transparent 100%);
+}
+/* plain colours follow the same rule: the cream of the block under the hero
+   starts 150px up inside the white hero and is complete 105px into the block */
+.hero {
+  background-image: linear-gradient(to bottom, #fff calc(100% - var(--blend-rise)), #f6f7f3 100%);
+}
+.hero + .block {
+  background-image: linear-gradient(to bottom, #f6f7f3 0, var(--deck-bg) calc(var(--blend-in) - var(--blend-rise)));
+  background-repeat: no-repeat;
+}
+/* the quotes block has no background of its own (the page behind it is the
+   same cream), so the woven pattern below can rise into it */
+#pr-testimonials {
+  background: transparent;
+}

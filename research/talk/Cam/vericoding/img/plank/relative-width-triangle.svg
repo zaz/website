@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1253" height="1180" viewBox="-577 -599 1253 1180" role="img" aria-labelledby="title description">
+  <title id="title">Three colored planks covering a triangle, with total relative width 116%</title>
+  <desc id="description">The original purple, green, and red plank directions and central axes, with the rounded body replaced by its parent triangle. Relative widths are 40%, 39%, and 37%. The entire triangle is covered. Fill and border fades match exactly. Flat-ended width markers use Latin Modern lettering.</desc>
+  <defs>
+    <path id="body" d="M 388.333333 0 L -231.666667 -255 L -156.666667 255 Z" />
+    
+    <linearGradient id="plank-1-opacity" gradientUnits="userSpaceOnUse" x1="-357" y1="0" x2="514" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0" />
+      <stop offset="0.10333" stop-color="white" stop-opacity="1" />
+      <stop offset="0.89667" stop-color="white" stop-opacity="1" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="plank-1-fade" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-360" y="-106" width="877" height="212" style="mask-type:alpha">
+      <rect x="-360" y="-106" width="877" height="212" fill="url(#plank-1-opacity)" />
+    </mask>
+    <linearGradient id="plank-2-opacity" gradientUnits="userSpaceOnUse" x1="-387" y1="0" x2="470" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0" />
+      <stop offset="0.105018" stop-color="white" stop-opacity="1" />
+      <stop offset="0.894982" stop-color="white" stop-opacity="1" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="plank-2-fade" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-390" y="-116.09707" width="863" height="232.19414" style="mask-type:alpha">
+      <rect x="-390" y="-116.09707" width="863" height="232.19414" fill="url(#plank-2-opacity)" />
+    </mask>
+    <linearGradient id="plank-3-opacity" gradientUnits="userSpaceOnUse" x1="-329" y1="0" x2="425" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0" />
+      <stop offset="0.119363" stop-color="white" stop-opacity="1" />
+      <stop offset="0.880637" stop-color="white" stop-opacity="1" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="plank-3-fade" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-332" y="-126.42402" width="760" height="252.848039" style="mask-type:alpha">
+      <rect x="-332" y="-126.42402" width="760" height="252.848039" fill="url(#plank-3-opacity)" />
+    </mask>
+  </defs>
+  <g transform="rotate(12)" style="isolation:isolate">
+    <g fill="none" stroke="#AAAAAA" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 8">
+      <path transform="rotate(0)" d="M -357 -255 H 534 M -357 255 H 534" />
+      <path transform="rotate(-132.255044)" d="M -387 -287.428385 H 490 M -387 287.428385 H 490" />
+      <path transform="rotate(121.565696)" d="M -329 -330.875729 H 445 M -329 330.875729 H 445" />
+    </g>
+    <g transform="rotate(0)" style="mix-blend-mode:multiply">
+      <g mask="url(#plank-1-fade)">
+        <rect x="-357" y="-102" width="871" height="204" fill="#DBDBFF" />
+        <path d="M -357 -102 H 514 M -357 102 H 514" fill="none" stroke="#0000A6" stroke-width="2" />
+      </g>
+    </g>
+    <g transform="rotate(-132.255044)" style="mix-blend-mode:multiply">
+      <g mask="url(#plank-2-fade)">
+        <rect x="-387" y="-112.09707" width="857" height="224.19414" fill="#E0FFE0" />
+        <path d="M -387 -112.09707 H 470 M -387 112.09707 H 470" fill="none" stroke="#007300" stroke-width="2" />
+      </g>
+    </g>
+    <g transform="rotate(121.565696)" style="mix-blend-mode:multiply">
+      <g mask="url(#plank-3-fade)">
+        <rect x="-329" y="-122.42402" width="754" height="244.848039" fill="#FFDDE1" />
+        <path d="M -329 -122.42402 H 425 M -329 122.42402 H 425" fill="none" stroke="#A62133" stroke-width="2" />
+      </g>
+    </g>
+    <use href="#body" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round" />
+    <g transform="rotate(0)">
+      <path d="M 514 -255 V 255 M 502 -255 H 526 M 502 255 H 526" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="butt" />
+      <path d="M 514 -102 V 102 M 502 -102 H 526 M 502 102 H 526" fill="none" stroke="#0000A6" stroke-width="3" stroke-linecap="butt" />
+      <text x="540" y="14" font-family="Latin Modern Roman, Computer Modern, serif" font-size="42" font-weight="400" fill="#0000A6">40%</text>
+    </g>
+    <g transform="rotate(-132.255044)">
+      <path d="M 470 -287.428385 V 287.428385 M 458 -287.428385 H 482 M 458 287.428385 H 482" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="butt" />
+      <path d="M 470 -112.09707 V 112.09707 M 458 -112.09707 H 482 M 458 112.09707 H 482" fill="none" stroke="#007300" stroke-width="3" stroke-linecap="butt" />
+      <text x="496" y="-14" transform="rotate(180 496 -14)" text-anchor="end" font-family="Latin Modern Roman, Computer Modern, serif" font-size="42" font-weight="400" fill="#007300">39%</text>
+    </g>
+    <g transform="rotate(121.565696)">
+      <path d="M 425 -330.875729 V 330.875729 M 413 -330.875729 H 437 M 413 330.875729 H 437" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="butt" />
+      <path d="M 425 -122.42402 V 122.42402 M 413 -122.42402 H 437 M 413 122.42402 H 437" fill="none" stroke="#A62133" stroke-width="3" stroke-linecap="butt" />
+      <text x="451" y="-14" transform="rotate(180 451 -14)" text-anchor="end" font-family="Latin Modern Roman, Computer Modern, serif" font-size="42" font-weight="400" fill="#A62133">37%</text>
+    </g>
+  </g>
+</svg>

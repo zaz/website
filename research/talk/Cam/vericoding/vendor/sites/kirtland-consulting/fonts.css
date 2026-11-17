@@ -1,0 +1,16 @@
+/* Local replacement for
+ * https://fonts.googleapis.com/css?family=Lusitana|Libre+Baskerville:400,700
+ * (latin subset only; Libre Baskerville is now served as one variable file
+ * covering weights 400-700). */
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400 700;
+  src: url(fonts/libre-baskerville-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lusitana';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/lusitana-latin-400.woff2) format('woff2');
+}
