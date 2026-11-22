@@ -1,0 +1,28 @@
+<figure class="cylinder-figure" id="cylinder-figure">
+  <div class="model-stage">
+    <fieldset class="model-switch">
+      <label><input type="radio" name="cylinder-model" value="4" checked> Four cylinders</label>
+      <label><input type="radio" name="cylinder-model" value="6"> Six cylinders</label>
+    </fieldset>
+    <canvas id="cylinder-canvas" tabindex="0" hidden
+            aria-label="Four translucent triangular cylinders covering a tetrahedron. Drag or use arrow keys to rotate. Plus and minus zoom; zero resets."
+            aria-describedby="model-help model-caption"></canvas>
+    <img id="model-fallback" src="/r/proof-simplification/four-prisms.svg"
+         alt="Four translucent triangular cylinders pass through a translucent tetrahedron, with the tetrahedron's edges outlined."
+         loading="lazy">
+  </div>
+  <p id="model-error" role="status" hidden></p>
+  <div class="model-controls" id="model-controls" hidden>
+    <label for="model-explode">Pull apart</label>
+    <input id="model-explode" type="range" min="0" max="100" value="0">
+    <output id="model-amount" for="model-explode">0%</output>
+    <div class="view-buttons">
+      <button type="button" id="model-zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="model-zoom-in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <p class="model-help" id="model-help">Drag to rotate · Pinch or use + / − to zoom · Arrow keys also rotate<span class="view-reset" hidden> · <button type="button">reset view</button></span></p>
+  <figcaption id="model-caption">Triangular cylinders pass through a
+  tetrahedron. Each cylinder extends infinitely in both directions, but their ends are cut off for display.</figcaption>
+  <noscript><p>The interactive view needs JavaScript. The image remains available.</p></noscript>
+</figure>

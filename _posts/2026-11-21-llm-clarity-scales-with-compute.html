@@ -1,0 +1,184 @@
+---
+layout: article
+title: LLM clarity scales with compute
+description: Conventional wisdom holds that LLM write-ups are incomprehensible and LLM code unmaintainable. I argue that with enough compute, both become clear and clean.
+social_title: Is your AI slop undercooked?
+social_description: "LLM clarity scales with compute: we turned a 66,000-line Lean proof into a 600-line one by spending $600."
+author: Zaz Brown
+date: 2026-11-21 12:00:00 +0000
+date_label: 21 November 2026
+permalink: /blog/llm-clarity-scales-with-compute/
+published: true
+stylesheets:
+  - /r/proof-simplification/post.css
+scripts:
+  - /r/main.js
+  - /r/proof-simplification/cylinders.js
+  - /r/proof-simplification/playback.js
+image: https://zazbrown.com/r/proof-simplification/social-preview-b2e6f2049440cc41.png
+---
+
+<p>Conventional wisdom holds that even if LLMs can solve long-standing open math problems or write complex software, their write-ups are incomprehensible and their code unmaintainable, with Terence Tao <a href="https://observer.co.uk/news/science-technology/article/terence-tao-ai-race-turns-beautiful-mathematics-into-toxic-waste">likening AI-written proofs to “toxic waste”</a>.
+  I argue that using modern models (particularly Astra) and enough compute, it is possible to get LLMs to write clearly and expertly, and to produce clean code, with minimal steering.
+This is easy to underestimate because reaching this level often requires many iterations and the first several often yield little improvement:</p>
+
+<figure class="proof-media proof-plot" id="proof-plot" data-timeline="/r/proof-simplification/timeline-40531b65c61785b5.json">
+  <div class="proof-plot-frame">
+    <a href="/r/proof-simplification/lines-vs-spend-75bfaaf9250892cd.svg" aria-label="Open the full-size plot">
+      <img src="/r/proof-simplification/lines-vs-spend-75bfaaf9250892cd.svg" width="2600" height="1668"
+           loading="lazy" alt="AI slop, cooked into AI sauce: lines of Lean 4 code versus estimated simplification spend. The five main plateaus are 66,697, 22,364, 7,953, 1,444, and 566 lines. The final proof appears around $526.">
+    </a>
+  </div>
+  <p class="proof-downloads">
+    <a href="/r/proof-simplification/lines-vs-spend-75bfaaf9250892cd.svg" download>Download SVG</a>
+    <a href="/r/proof-simplification/lines-vs-spend-ecb7fcb39d1c3095.webp" download>Download WebP</a>
+    <a href="/r/proof-simplification/lines-vs-spend-22734ca1040ae57b.png" download>Download PNG</a>
+  </p>
+</figure>
+
+<p>The above example comes from using Fable and Astra to simplify my solution to the 75-year-open <a href="/research/paper/affine-plank/">Affine
+Plank Conjecture</a> for three planks on a triangle.
+Fable's first complete formal proof was enormous,
+but repeated simplification
+reduced the proof from <strong>66,697 lines of code to <a href="https://github.com/affine-plank/theorem-3-planks-on-triangle/blob/a0db37808cda9a1503ae1cfb63dcdff5f67b9158/Triangle/Proof.lean">566</a></strong>.
+This animation shows the source code shrinking as estimated spending increases:</p>
+
+<figure class="proof-media">
+  <video id="proof-video" controls playsinline preload="metadata" width="1920" height="1080"
+         poster="/r/proof-simplification/simplification-poster-32c865f2f3b9c9bb.png"
+         aria-label="Animation of the Lean proof shrinking as estimated spending rises">
+    <source src="/r/proof-simplification/simplification-8bb2ea866f081f94.mp4" type="video/mp4">
+    <p><a href="/r/proof-simplification/simplification-8bb2ea866f081f94.mp4">Download the simplification video.</a></p>
+  </video>
+  <p class="proof-downloads">
+    <a href="/r/proof-simplification/simplification-f9981af6be19d141.webp" download>Download WebP</a>
+    <a href="/r/proof-simplification/simplification-small-a7934123693dc62d.webp" download>Download WebP (&lt; 5 MB)</a>
+    <a href="/r/proof-simplification/simplification-a023ad9d97028ea2.gif" download>Download GIF</a>
+    <a href="/r/proof-simplification/simplification-small-cc1bb8ca70c5b808.gif" download>Download GIF (&lt; 5 MB)</a>
+  </p>
+</figure>
+
+
+<p>The large drops correspond to completed replacement arguments; work on a
+new route can accumulate for a while before it yields a shorter complete
+proof.</p>
+
+<p>Even after Astra had produced a <a href="https://zazbrown.com/r/three-planks-on-a-triangle.pdf">beautiful 3-page geometric argument</a> backed by the Lean 4 formalization above, I assumed that LLMs cannot match a human at exposition, so I was determined to find a better proof. But, after spending weeks trying, I came to the conclusion that Astra's proof is hard to beat. If anyone can come up with a simpler proof, please <a href="mailto:zazbrown...zazbrown...com" class="eml">email me</a>.</p>
+
+<h2>The Bitter Lesson of LLM Usage</h2>
+
+<p>
+  The <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>bitter lesson</em></a>, Rich Sutton's 2019 summary of seventy years of AI research, is that general methods which scale with compute eventually beat methods built on human cleverness. He added:
+</p>
+<blockquote>
+  As a field, we still have not thoroughly learned it, as we are continuing to make the same kind of mistakes.
+</blockquote>
+<p>
+  By 2026, the field has largely learned this lesson about <em>training</em> models. I suggest there is a similar lesson about <em>using</em> them, and that we are making the same kind of mistake: judging an LLM by what it produces cheaply and under close human direction. Give it enough compute, enough code to find patterns in, and a way of checking that the code is correct (e.g. a formal specification or a rigorous test suite), and it can find elegant abstractions on its own.
+</p>
+<p>
+  I spoke with a team that tried creating a huge software project with an LLM, and here's how it played out:
+  They asked a previous-generation LLM to build a small vertical slice of the software. The generated code came back verbose, with none of the abstractions that they would need to cleanly generalize beyond that vertical slice, so they concluded that LLMs were not yet ready to autonomously code projects of this scale.
+</p>
+<p>
+  In reality, large-scale software projects are where LLMs have the <em>most</em> advantage if used correctly.
+  The problem was the lack of compute and scale. They had spent just some tens of dollars — orders of magnitude less than you'd pay a professional to do it
+  <!--Less, even, than you'd pay a PhD student to do it.-->
+  — and the LLM implemented the simplest solution to the narrow task it was given (<abbr title="The You Ain't Gonna Need It principle.">YAGNI</abbr>). An abstraction needs something to abstract over, and a single slice doesn't provide it.
+</p>
+<p>
+Instead, if you first implement the entire project as a huge vat of AI slop and then pay a modern frontier LLM a living wage, it will find the abstractions that simplify the code — "cooking" the AI slop into <em>AI sauce</em>.
+  The Affine Plank example above shows this in action for a Lean proof that is boiled down to something 100 times smaller, and I provide an example for a software project <a href="#software">below</a>.
+
+</p>
+
+<h2>The October Revolution</h2>
+
+<p>There have been <a href="https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/">mixed responses</a> to <a href="https://github.com/openai/math">OpenAI's October 6th proof dump</a>, with Henry Wilton saying that the write-ups “vary wildly in quality”, and many being called “unreadable slop”.
+I expect this is simply because not a lot of compute has been spent simplifying most of those proofs. As a case study, I took a single proof from their dump — their counterexample to the Affine Cylinder Conjecture (closely related to the Affine Plank Conjecture above) — and attempted to simplify it.</p>
+
+<p>The Affine Cylinder Conjecture states that if cylinders (prisms) cover a convex body, their relative areas add up to at least 1/2. The conjecture and OpenAI's counterexample are <a href="/blog/affine-cylinder-conjecture/">explained properly in a separate post</a>.
+OpenAI's counterexample had 16,000,000 triangular cylinders, making it infeasible to visualize.
+But with only $5 in spend, Astra was able to simplify it, generating a counterexample using just four cylinders:
+</p>
+
+{% include cylinder-viewer.html %}
+
+<p>The four-cylinder construction above has a total relative area of 
+<strong>0.497</strong>, disproving the conjecture. The
+six-cylinder alternative gives an even lower relative area of
+<strong>0.483</strong>, which is a big enough difference from 1/2 to be checkable with a ruler if you were to 3d print it. Note that OpenAI's counterexample has some <a href="/blog/affine-cylinder-conjecture/#stronger">stronger properties</a> than ours.</p>
+
+<h2 id="software">Software</h2>
+
+<p>
+  The bitter lesson is not limited to mathematical proofs. The examples below use <a href="/research/talk/Cam/vericoding/">Vericoding</a> in Lean — where you write a specification and an LLM generates an implementation and a proof that it meets your specification — but the same could be achieved in any language by using property-based testing, rigorous test suites, thorough fuzzing, differential testing, or other techniques of ensuring the correctness of the code.
+</p>
+
+<p>My software example is <a href="https://github.com/srtfp/srtfp">srtfp</a>, which prints a floating-point number as the shortest decimal that reads back as the same number.
+  Doing this efficiently is an <a href="https://fmt.dev/papers/Schubfach4.pdf">active area of research</a> involving notoriously fiddly algorithms, so instead of handling those details myself, I wrote a <a href="https://github.com/srtfp/srtfp/blob/444903fa86be300d4acc983bd01183737e3debdc/Srtfp/Spec.lean">50-line specification</a> of <em>what</em> the program should do, and left the implementation details to Claude.
+  It generated about 4,000 lines of code and 22,000 lines proving the code met my specification. Half of that was performance optimizations that made the implementation 
+<strong><span class="bench-speedup"><span class="before">2–8</span><span class="after">3–10</span></span> times faster than Python's:</strong>
+</p>
+
+<figure class="proof-media float-bench" id="float-bench">
+  <fieldset class="model-switch">
+    <label><input type="radio" name="float-bench" value="before" checked> Claude Opus 4.6+ &amp; Fable 5</label>
+    <label><input type="radio" name="float-bench" value="after"> GPT-6 Astra</label>
+  </fieldset>
+  {% include float-bench.html %}
+</figure>
+
+<p>
+  A cool advantage of Vericoding is that because you are only specifying <em>what</em> the software does, not <em>how</em>, the implementation can be automatically upgraded as more powerful AI models come out.
+  As you can see above, when Astra came out and I spent more compute, it drastically simplified the code <em>and</em> made it more efficient.
+  I expect that once we have verified compilation from Lean to C or assembly, we will be able to automatically upgrade srtfp to beat the state of the art in speed. And verified compilation will likely come much sooner than previously thought because of how much LLMs are turbocharging formal methods work.
+</p>
+
+<p>While I was working on srtfp, Kim Morrison was using the same technique to <a href="https://kim-em.github.io/blog/2026-7-24-why-lean-is-faster-than-rust/">create a Lean zip library that is faster than Rust's</a>.
+  Their implementation was 11,000 lines of code and 43,000 lines of proof, but there has been no published attempt to simplify it with Astra and a lot of compute.
+</p>
+
+<h2>Takeaway</h2>
+<p>
+All of this uses off-the-shelf tools and only required a way to verify the final code, a large first draft to work on, and a willingness to keep paying after the first few rounds seemed to go nowhere. The key lesson is that <strong>if an LLM's output looks like slop, it could be that it is undercooked.</strong>
+</p>
+
+<h2 id="see-also">See also</h2>
+<blockquote>
+  <p>Every time I fire a linguist, the performance of the speech recognizer goes up.</p>
+  <footer>Frederick Jelinek, 1988, <a href="https://doi.org/10.1007/s10579-005-2693-4">Some of my best friends are linguists</a></footer>
+</blockquote>
+<ul>
+  <li>Alon Halevy, Peter Norvig and Fernando Pereira, <a href="https://research.google.com/pubs/archive/35179.pdf">The Unreasonable Effectiveness of Data</a> (2009)</li>
+  <li>Martin Kleppmann, <a href="https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html">Prediction: AI will make formal verification go mainstream</a> (2025)</li>
+  <li>Timothy Gowers, <a href="https://gowers.wordpress.com/2026/09/17/why-i-didnt-sign-the-fields-medallists-letter/">Why I didn't sign the Fields medallists' letter</a> (2026)</li>
+</ul>
+
+<section class="proof-faq" id="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">FAQ</h2>
+<details class="method-note">
+  <summary>How were the spending and line counts measured?</summary>
+  <p>Spending is estimated from the percentage of a $200-a-month plan's
+  allowance that the simplification used, counted from the first complete
+  proof and including failed attempts.</p>
+  <p>Line counts are of nonblank, noncomment lines of Lean in the project's
+  own source, leaving out tests and benchmarks.</p>
+</details>
+
+<details class="method-note" id="corpora">
+  <summary>What are the three corpora in the float-printing plot?</summary>
+  <p>The three input distributions probe different regimes. <em>Nice</em>
+  mirrors a typical JSON or API payload: 45% small integers, 20% two-decimal
+  (currency-style) values, 10% latitude/longitude coordinates, 10%
+  epoch-second timestamps, and 15% full-precision scientific values.
+  <em>Uniform</em> draws random finite doubles. <em>Adversarial</em> is a
+  stress set: a superset of the finite values from <a href="https://github.com/ulfjack/ryu/tree/master/ryu/tests">Ryū's test suite</a>.</p>
+</details>
+</section>
+
+<br>
+<hr>
+<br>
+
+<p><em>All m-dashes are my own.</em></p>

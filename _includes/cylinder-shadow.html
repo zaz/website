@@ -1,0 +1,43 @@
+<figure class="shadow-figure" id="cylinder-shadow">
+  <div class="shadow-views">
+    <div>
+      <p class="shadow-view-label">Drag to rotate</p>
+      <svg class="shadow-scene" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 500 350" role="img" tabindex="0"
+           aria-labelledby="shadow-scene-title shadow-scene-desc">
+        <title id="shadow-scene-title">A tetrahedron casting a shadow</title>
+        <desc id="shadow-scene-desc">The grey tetrahedron has the same shape as the one in the example below. A translucent blue cylinder passes through it. Dashed parallel light rays connect its four vertices to their shadows on a perpendicular plane. Drag or use the arrow keys to rotate. The view straight on button looks along the rays, so the tetrahedron's four vertices appear at the four corners of a square.</desc>
+        <defs>
+          <marker id="shadow-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#68727e" stroke-width="1.2"/>
+          </marker>
+          <marker id="shadow-dimension-arrow" viewBox="0 0 6 6" markerWidth="6" markerHeight="6"
+                  refX="6" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#444" stroke-width="1.2"/>
+          </marker>
+        </defs>
+        <g class="shadow-surfaces" stroke-linejoin="round"></g>
+        <g class="shadow-rays" fill="none" stroke="#68727e" stroke-opacity=".6"
+           stroke-width="1.2" stroke-dasharray="6 5" marker-end="url(#shadow-arrow)"></g>
+        <g class="shadow-edges" fill="none" stroke-linejoin="round"></g>
+        <g class="shadow-labels" fill="#333" font-size="15" text-anchor="middle"></g>
+        <g class="shadow-dimensions" aria-hidden="true"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="shadow-controls" hidden>
+    <button class="shadow-control shadow-view-toggle" type="button">view straight on</button>
+  </div>
+  <p class="shadow-equation"><span class="shadow-formulas">
+    <span class="shadow-general"><span>relative area =</span><span class="fraction"><span>cylinder's cross-sectional area</span><span>solid's shadow area</span></span></span>
+    <span class="shadow-calculation" aria-hidden="true" aria-label="Area of triangle divided by area of square, which is one half times one times one, divided by two times two, equals one eighth.">
+      <span>relative area =</span>
+      <span class="fraction"><span>area of triangle</span><span>area of square</span></span>
+      <span>=</span>
+      <span class="fraction"><span>1/2 × 1 × 1</span><span>2 × 2</span></span>
+      <span>=</span><span class="fraction"><span>1</span><span>8</span></span>
+    </span>
+  </span></p>
+  <p class="proof-sr-only shadow-status" aria-live="polite"></p>
+  <noscript><p>This interactive diagram needs JavaScript.</p></noscript>
+</figure>

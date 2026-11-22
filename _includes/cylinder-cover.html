@@ -1,0 +1,30 @@
+<figure class="cover-figure" id="cylinder-cover">
+  <fieldset class="model-switch">
+    <label><input type="radio" name="cover-stage" value="0" checked> 1. Two cylinders</label>
+    <label><input type="radio" name="cover-stage" value="1"> 2. Split them</label>
+    <label><input type="radio" name="cover-stage" value="2"> 3. Tilt them</label>
+    <label><input type="radio" name="cover-stage" value="3"> 4. All 16,000,000</label>
+  </fieldset>
+  <canvas tabindex="0" role="img"
+          aria-label="Cylinders covering a regular tetrahedron, in the four stages described below. Drag or use arrow keys to rotate. Plus and minus zoom; zero resets."></canvas>
+  <div class="cover-texts" aria-live="polite">
+    <div class="cover-text" data-stage="0">
+      <p class="cover-stat"><strong>2 cylinders</strong> · total relative area exactly 1/2</p>
+      <p>The <span class="cover-blue">blue</span> cylinder covers the lower half of the tetrahedron and the <span class="cover-rose">rose</span> cylinder covers the upper half. Each runs parallel to one of two opposite edges. Bang described this example in <a href="https://doi.org/10.1090/S0002-9939-1951-0046672-4">his 1951 paper on the plank problem</a>, and it is why the conjectured bound is 1/2 and no more.</p>
+    </div>
+    <div class="cover-text" data-stage="1">
+      <p class="cover-stat"><strong>48 cylinders</strong> · still exactly 1/2</p>
+      <p>Cut each triangular cross-section into narrow slivers (24 are drawn here). Each sliver is the cross-section of a thinner cylinder.</p>
+    </div>
+    <div class="cover-text" data-stage="2">
+      <p class="cover-stat"><strong>48 cylinders</strong> · tilt exaggerated for display</p>
+      <p>Tilt each thin cylinder by its own small amount. A tilted cylinder has a smaller cross-section, which is the saving. Tilting also opens gaps, so each cross-section is enlarged slightly to close them. At the exaggerated tilt drawn here some small gaps remain; the proof shows that for a tiny tilt there are none, and the saving outweighs the enlargement.</p>
+    </div>
+    <div class="cover-text" data-stage="3">
+      <p class="cover-stat"><strong>16,000,000 cylinders</strong> · total 0.49999999946</p>
+      <p>The actual counterexample uses tilts of at most 1/2000 and 8,000,000 slivers in each family. That beats the conjectured bound by about 0.0000001%, but looks almost identical to two triangular cylinders, because a single cylinder is millions of times too thin to draw. The magnifying glass shows the surface enlarged a million times, until the cylinders can be told apart; move the mouse over the picture to carry it around. Each strip is one cylinder's cross-section: a triangle so thin that, this far from its tip, its two long sides look parallel.</p>
+    </div>
+  </div>
+  <p class="model-help">Drag to rotate · Click the picture, then scroll or use + / − to zoom · Arrow keys also rotate<span class="view-reset" hidden> · <button type="button">reset view</button></span></p>
+  <noscript><p>The picture needs JavaScript. The four stages are described above.</p></noscript>
+</figure>

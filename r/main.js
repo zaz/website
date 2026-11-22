@@ -28,13 +28,18 @@ const load_in_place = function(event) {
         )
 		.then(() => console.log("Loaded:", href))
 		.then(() => history.pushState({}, "", href))
+		.then(() => current_path = location.pathname)
 		.then(init)
         .catch(error => {
             console.warn('Failed to load content via JavaScript:', error)
         })
 }
 
+// Back and forward reload the page they land on. Following a link to a
+// #fragment on the same page also fires popstate; leave that to the browser.
+let current_path = location.pathname
 addEventListener("popstate", function() {
+    if (location.pathname === current_path) return
     window.location = location.pathname
 })
 

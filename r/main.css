@@ -205,6 +205,10 @@ main.article {
 	container-type: inline-size;
 }
 
+.article > header > h2 {
+	font-size: clamp(1.125rem, 3.125cqi, 1.5rem);
+}
+
 .article h1 {
 	font-size: clamp(2rem, 6.25cqi, 3rem);
 	line-height: 1.1;
@@ -224,6 +228,64 @@ main.article {
 
 .article article a {
 	text-decoration: underline;
+}
+
+.article blockquote {
+	position: relative;
+	margin: 2rem 0;
+	padding: 1.75rem 2rem 1.75rem 4.25rem;
+	border-radius: .25rem;
+	background: rgba(128, 128, 128, .1);
+	font-family: serif;
+	line-height: 1.5;
+}
+
+/* A large, faint opening quotation mark in the left margin of the box. */
+.article blockquote::before {
+	content: "\201C";
+	position: absolute;
+	left: .75rem;
+	top: .85rem;
+	font: 5.5rem/1 Georgia, serif;
+	opacity: .18;
+}
+
+.article blockquote > :first-child {
+	margin-top: 0;
+}
+
+.article blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+/* Who said it, under the quotation. */
+.article blockquote:has(footer) {
+	display: flow-root;
+}
+
+/* The attribution sits at the right, a little below the quotation. If there is room after
+   the quotation's final words it moves up a line, to hang beside them. A float placed
+   after inline text does exactly that, so the paragraph before it is made inline. */
+.article blockquote p:has(+ footer) {
+	display: inline;
+}
+
+.article blockquote footer {
+	float: right;
+	margin: 1.25rem 0 0 2rem;
+	font-family: sans-serif;
+	font-size: .85em;
+	opacity: .75;
+}
+
+/* A short rule leading into the name. */
+.article blockquote footer::before {
+	content: "";
+	display: inline-block;
+	width: 1.5rem;
+	margin-right: .6rem;
+	border-top: 1px solid;
+	vertical-align: middle;
 }
 
 .article figure {

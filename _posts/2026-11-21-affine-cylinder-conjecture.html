@@ -1,0 +1,62 @@
+---
+layout: article
+title: OpenAI's counterexample to the Affine Cylinder Conjecture
+description: The Affine Cylinder Conjecture, OpenAI's counterexample with 16,000,000 cylinders, and one with four that you can rotate and pull apart.
+author: Zaz Brown
+date: 2026-11-21 09:00:00 +0000
+date_label: 21 November 2026
+permalink: /blog/affine-cylinder-conjecture/
+published: true
+stylesheets:
+  - /r/proof-simplification/post.css
+scripts:
+  - /r/proof-simplification/extrusion.js
+  - /r/proof-simplification/shadow.js
+  - /r/proof-simplification/cover.js
+  - /r/proof-simplification/cylinders.js
+image: https://zazbrown.com/r/proof-simplification/four-cylinders-preview-3925f22555695ce2.png
+---
+
+<p>On October 6th, OpenAI released <a href="https://github.com/openai/math">a collection of AI-written proofs</a>. One of them <a href="https://github.com/openai/math/tree/main/preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026">disproves the Affine Cylinder Conjecture</a>, a relative of the <a href="/research/paper/affine-plank/">Affine Plank Conjecture</a> that I worked on. Their counterexample needs 16,000,000 cylinders and beats the conjectured bound by about 0.0000001%.</p>
+
+<p>This post introduces the conjecture, walks through OpenAI's counterexample, and then presents an alternative counterexample that needs only four cylinders and beats the conjectured bound by 0.55%.</p>
+
+<h2 id="conjecture">The conjecture</h2>
+
+<p>Here, a cylinder is any shape with a constant cross-section, which need not be circular. That is, a cylinder is any 2d shape extruded infinitely into 3d, such as an infinite triangular prism:</p>
+
+{% include cylinder-extrusion.html %}
+
+<p>The Affine Cylinder Conjecture states that whenever finitely many cylinders cover a convex solid in three dimensions, their relative cross-sectional areas must add up to at least <strong>1/2</strong>.</p>
+
+<p>To find a cylinder's relative area, divide its cross-sectional area by the area of the solid's shadow on a perpendicular plane, cast by parallel light rays travelling along the cylinder. The cylinders may point in different directions, so each is compared with the shadow in its own direction.</p>
+
+{% include cylinder-shadow.html %}
+
+
+<h2 id="openai">OpenAI's counterexample</h2>
+
+<p><a href="https://github.com/openai/math/tree/main/preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026">OpenAI's counterexample</a> starts from <a href="https://doi.org/10.1090/S0002-9939-1951-0046672-4">Bang's two cylinders example</a> and improves on them by a tiny amount. Step through the four stages:</p>
+
+{% include cylinder-cover.html %}
+
+<p>So the conjecture is false, because the relative area is 0.49999999946, less than 1/2. But it took 16 million cylinders to show that.</p>
+
+<h2 id="four">Four cylinders</h2>
+
+<p>With only $5 in spend, Astra was able to simplify OpenAI's counterexample, generating one that uses just four cylinders:</p>
+
+{% include cylinder-viewer.html %}
+
+<p>The four-cylinder construction above has a total relative area of
+<strong>0.497</strong>, disproving the conjecture. The six-cylinder alternative gives an even lower relative area of
+<strong>0.483</strong>, which is a big enough difference from 1/2 to be checkable with a ruler if you were to 3d print it.</p>
+
+<h3 id="stronger">The advantage of OpenAI's proof</h3>
+
+<p>The small examples beat the conjectured bound by far more: by 0.55% and 3.4%, against OpenAI's 0.0000001%.
+But OpenAI's example has a property that mine lack: Its total cross-sectional area is below half the tetrahedron's <em>smallest</em> shadow, taken over all directions. Dividing every cylinder by the smallest shadow, rather than the shadow in its same direction, and getting that below 1/2 is more demanding. My four- and six-cylinder counterexamples fail this stronger inequality. They still disprove the Affine Cylinder Conjecture as stated above, in which each cylinder is compared with the shadow in its own direction.</p>
+
+<h2>See also</h2>
+
+<p>I wrote this up as a case study for <a href="/blog/llm-clarity-scales-with-compute/">LLM clarity scales with compute</a>.</p>

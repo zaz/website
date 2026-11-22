@@ -1,0 +1,13 @@
+---
+layout: article
+title: Blog
+description: Notes on mathematics, formal proofs, and computing.
+---
+{% if site.posts.size > 0 %}
+{% for post in site.posts %}
+<p><a href="{{ post.url }}">{{ post.title }}</a><br>
+<small>{{ post.date | date: "%d %B %Y" }}</small></p>
+{% endfor %}
+{% else %}
+<p>No posts yet.</p>
+{% endif %}
