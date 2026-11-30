@@ -65,7 +65,7 @@ proof.</p>
 
 <p>Even after Astra had produced a <a href="https://zazbrown.com/r/three-planks-on-a-triangle.pdf">beautiful 3-page geometric argument</a> backed by the Lean 4 formalization above, I assumed that LLMs cannot match a human at exposition, so I was determined to find a better proof. But, after spending weeks trying, I came to the conclusion that Astra's proof is hard to beat. If anyone can come up with a simpler proof, please <a href="mailto:zazbrown...zazbrown...com" class="eml">email me</a>.</p>
 
-<h2>The Bitter Lesson of LLM Usage</h2>
+<h2 id="bitter-lesson">The Bitter Lesson of LLM Usage</h2>
 
 <p>
   The <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>bitter lesson</em></a>, Rich Sutton's 2019 summary of seventy years of AI research, is that general methods which scale with compute eventually beat methods built on human cleverness. He added:
@@ -92,7 +92,7 @@ Instead, if you first implement the entire project as a huge vat of AI slop and 
 
 </p>
 
-<h2>The October Revolution</h2>
+<h2 id="october-revolution">The October Revolution</h2>
 
 <p>There have been <a href="https://proofsandprompts.com/2026/10/08/100-reactions-to-100-solutions/">mixed responses</a> to <a href="https://github.com/openai/math">OpenAI's October 6th proof dump</a>, with Henry Wilton saying that the write-ups “vary wildly in quality”, and many being called “unreadable slop”.
 I expect this is simply because not a lot of compute has been spent simplifying most of those proofs. As a case study, I took a single proof from their dump — their counterexample to the Affine Cylinder Conjecture (closely related to the Affine Plank Conjecture above) — and attempted to simplify it.</p>
@@ -139,7 +139,7 @@ six-cylinder alternative gives an even lower relative area of
   Their implementation was 11,000 lines of code and 43,000 lines of proof, but there has been no published attempt to simplify it with Astra and a lot of compute.
 </p>
 
-<h2>Takeaway</h2>
+<h2 id="takeaway">Takeaway</h2>
 <p>
 All of this uses off-the-shelf tools and only required a way to verify the final code, a large first draft to work on, and a willingness to keep paying after the first few rounds seemed to go nowhere. The key lesson is that <strong>if an LLM's output looks like slop, it could be that it is undercooked.</strong>
 </p>
